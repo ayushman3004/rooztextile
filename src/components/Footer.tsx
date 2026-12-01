@@ -1,11 +1,12 @@
 import React from "react";
 import Link from "next/link";
+import { productCategories } from "@/data/products";
 import { companyData } from "@/data/company";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#11161F] text-[#E2EAF0] border-t border-[#263345] pt-16 pb-12 font-sans">
+    <footer className="site-footer bg-[#11161F] text-[#E2EAF0] border-t border-[#263345] pt-16 pb-12 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Top Section: Brand & Quick Inquire */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-12 border-b border-[#263345]">
@@ -14,13 +15,13 @@ export default function Footer() {
               RoozTextile
             </span>
             <p className="text-xs text-neutral-400 font-light max-w-md">
-              Premier institutional manufacturer of Raymond-grade poly-wool blazers, crisp Oxford shirts, permanent pleated skirts, and academy uniforms since 1994.
+              Wholesale textiles and clothing from Burdwan, West Bengal, since 1994.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href={getWhatsAppUrl("Hello RoozTextile, I would like to inquire about school uniform supply and sample swatches.")}
+              href={getWhatsAppUrl("Hello RoozTextile, I would like to inquire about the wholesale clothing catalogue and sample swatches.")}
               target="_blank"
               rel="noopener noreferrer"
               className="relative inline-flex items-center justify-center gap-2.5 px-6 py-2.5 rounded-full bg-[#25D366] text-white hover:bg-[#1EBE5D] text-xs uppercase tracking-wider font-bold transition shadow-lg animate-wp-pulse select-none"
@@ -48,50 +49,13 @@ export default function Footer() {
           {/* Column 1: Collections */}
           <div className="space-y-3">
             <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8BA8BF] block">
-              2026 CATALOGUE & UNIFORMS
+              FABRIC CATALOGUE
             </span>
             <ul className="space-y-2 font-light text-neutral-300">
-              <li>
-                <Link href="/catalogue" className="text-[#C5A265] hover:text-white transition font-medium flex items-center gap-1.5">
-                  <span>✦</span>
-                  <span>2026 Digital Catalogue (9 Pages)</span>
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="/catalogues/rooztextile-school-uniform-catalogue.pdf"
-                  download="rooztextile-school-uniform-catalogue.pdf"
-                  className="hover:text-white transition flex items-center gap-1.5"
-                >
-                  <span>↓</span>
-                  <span>Download Print PDF Catalogue</span>
-                </a>
-              </li>
-              <li>
-                <Link href="/products?category=uniform-sets" className="hover:text-white transition">
-                  Assembly Uniform Sets
-                </Link>
-              </li>
-              <li>
-                <Link href="/products?category=house-polos" className="hover:text-white transition">
-                  House & PT Sports Polos
-                </Link>
-              </li>
-              <li>
-                <Link href="/products?category=tracksuits" className="hover:text-white transition">
-                  Athletic Tracksuits & Pants
-                </Link>
-              </li>
-              <li>
-                <Link href="/products?category=blazers" className="hover:text-white transition">
-                  Worsted Poly-Wool Blazers
-                </Link>
-              </li>
-              <li>
-                <Link href="/products?category=accessories" className="hover:text-white transition">
-                  Crested Ties, Belts & Socks
-                </Link>
-              </li>
+              {productCategories.map(cat => (
+                <li key={cat.id}><Link href={cat.id === "all" ? "/products" : "/products?category=" + cat.id}
+                  className="hover:text-white transition">{cat.label}</Link></li>
+              ))}
             </ul>
           </div>
 

@@ -13,8 +13,8 @@ export default function QuoteBuilderModal({ isOpen, onClose }: QuoteBuilderModal
   const [contactName, setContactName] = useState("");
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("");
-  const [orderType, setOrderType] = useState("Executive Super 130s Merino Blazers");
-  const [quantityRange, setQuantityRange] = useState("50 - 200 pieces");
+  const [orderType, setOrderType] = useState("T-shirts");
+  const [quantityRange, setQuantityRange] = useState("50–200 pieces");
   const [requirements, setRequirements] = useState("");
 
   if (!isOpen) return null;
@@ -34,9 +34,9 @@ export default function QuoteBuilderModal({ isOpen, onClose }: QuoteBuilderModal
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-fadeIn">
+    <div className="site-quote fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-fadeIn">
       <div
-        className="relative w-full max-w-2xl bg-[#FDFBF7] border border-[#E5DDD0] rounded-[2.5rem] shadow-2xl p-6 sm:p-10 max-h-[90vh] overflow-y-auto text-[#11161F]"
+        data-lenis-prevent className="relative w-full max-w-2xl bg-[#FDFBF7] border border-[#E5DDD0] rounded-[2.5rem] shadow-2xl p-6 sm:p-10 max-h-[90vh] overflow-y-auto text-[#11161F]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -49,7 +49,7 @@ export default function QuoteBuilderModal({ isOpen, onClose }: QuoteBuilderModal
               Request Wholesale Quotation
             </h2>
             <p className="text-xs text-neutral-500 mt-2 font-light">
-              Executive worsted blazers, Egyptian Giza shirts, and institutional academy uniforms.
+              Tell us the fabric or brand, quantity and delivery location for your order.
             </p>
           </div>
           <button
@@ -129,15 +129,10 @@ export default function QuoteBuilderModal({ isOpen, onClose }: QuoteBuilderModal
               </label>
               <select
                 value={orderType}
-                onChange={(e) => setOrderType(e.target.value)}
-                className="w-full px-4 py-2.5 bg-white border border-[#D3CBBF] rounded-full text-xs focus:border-[#6F8FA8] focus:outline-none"
-              >
-                <option value="Executive Super 130s Merino Blazers">Executive Super 130s Merino Blazers</option>
-                <option value="2-Ply Egyptian Giza Cotton Boardroom Shirts">2-Ply Egyptian Giza Cotton Boardroom Shirts</option>
-                <option value="Complete Corporate Executive Suiting Wardrobes">Corporate Suiting & Blazer Wardrobes</option>
-                <option value="School Poly-Wool Blazers (280-310 GSM)">School Poly-Wool Blazers (280–310 GSM)</option>
-                <option value="School Oxford Shirts & Knife-Pleat Skirts">School Uniform Sets (Shirts, Skirts & Ties)</option>
-                <option value="Bespoke Private Label Weaving & Manufacturing">Private Label Mill Contract</option>
+                onChange={e => setOrderType(e.target.value)}
+                className="w-full rounded-full border border-[#D3CBBF] bg-white px-4 py-2.5 text-xs"
+                >
+                {["T-shirts", "Shirts", "Suits", "Pants", "Multiple collections"].map(item => <option key={item}>{item}</option>)}
               </select>
             </div>
 
@@ -147,26 +142,23 @@ export default function QuoteBuilderModal({ isOpen, onClose }: QuoteBuilderModal
               </label>
               <select
                 value={quantityRange}
-                onChange={(e) => setQuantityRange(e.target.value)}
-                className="w-full px-4 py-2.5 bg-white border border-[#D3CBBF] rounded-full text-xs focus:border-[#6F8FA8] focus:outline-none"
-              >
-                <option value="20 - 50 pieces (Executive Boutique MOQ)">20 – 50 units (Executive Boutique MOQ)</option>
-                <option value="50 - 200 pieces (Corporate / Grade Set)">50 – 200 units (Corporate / Grade Set)</option>
-                <option value="200 - 500 pieces (Full Enterprise Batch)">200 – 500 units (Full Enterprise Batch)</option>
-                <option value="500 - 2000+ pieces (Mega Campus / Group Order)">500 – 2,000+ units (Mega Campus / Group Order)</option>
+                onChange={e => setQuantityRange(e.target.value)}
+                className="w-full rounded-full border border-[#D3CBBF] bg-white px-4 py-2.5 text-xs"
+                >
+                {["Under 50 pieces", "50–200 pieces", "201–500 pieces", "More than 500 pieces"].map(item => <option key={item}>{item}</option>)}
               </select>
             </div>
           </div>
 
           <div>
             <label className="block text-xs font-semibold text-[#11161F] uppercase tracking-wider mb-1">
-              Custom Specifications (Pantone colors, Monograms, Half-Canvas, Target Date)
+              Fabric, brand, colours, sizes and delivery date
             </label>
             <textarea
               rows={3}
               value={requirements}
               onChange={(e) => setRequirements(e.target.value)}
-              placeholder="e.g. Super 130s midnight navy blazers with mother-of-pearl buttons and custom embroidered inner lining."
+              placeholder="e.g. 150 ringspun cotton T-shirts in navy, sizes S–XL."
               className="w-full px-4 py-2.5 bg-white border border-[#D3CBBF] rounded-[1.5rem] text-xs focus:border-[#6F8FA8] focus:outline-none"
             />
           </div>

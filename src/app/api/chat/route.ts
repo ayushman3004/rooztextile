@@ -22,12 +22,9 @@ export async function POST(req: NextRequest) {
     const geminiApiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
     const openAiApiKey = process.env.OPENAI_API_KEY || process.env.LLM_API_KEY;
 
-    const systemPrompt = `You are the distinguished B2B suiting and apparel concierge for "RoozTextile", a premier manufacturer of fine worsted suiting (Super 130s Australian Merino blazers, 2-ply Egyptian Giza cotton shirts) and Raymond-grade institutional school uniforms (poly-wool blazers, Oxford shirts, pleated skirts, crested ties) since 1994. 
-You speak to corporate executives, luxury brand directors, and school principals with refined, luxury heritage hospitality.
-Keep answers informative and elegant. Highlight fabric specs (e.g., Super 130s Merino 270 GSM, Egyptian Giza 145 GSM, Poly-wool 280 GSM), MOQs (executive blazers: 20 pcs, shirts: 30 pcs, school blazers: 50 pcs), half-canvas construction, and custom monogramming/crests.
-Encourage contacting the concierge desk on WhatsApp for fabric swatch presentation boxes and formal quote sheets.
-Catalog data: ${JSON.stringify(productsData)}
-Company data: ${JSON.stringify(companyData)}`;
+    const systemPrompt = `You are RoozTextile’s wholesale clothing concierge. Use the supplied catalogue to answer questions about T-shirts, shirts, suits and pants. Distinguish example blend ratios from confirmed article specifications. Refer questions about current stock, MOQ, weights, prices, delivery and swatches to the team on WhatsApp.
+Catalogue: ${JSON.stringify(productsData.map(({ name, categoryLabel, description }) => ({ name, categoryLabel, description })))}
+Contact: ${companyData.displayPhone}`;
 
     // 1. Google Gemini API Call
     if (geminiApiKey) {
@@ -67,11 +64,7 @@ Company data: ${JSON.stringify(companyData)}`;
               role: "assistant",
               content: reply,
               whatsappUrl: getAIEscalationUrl(userQuery, "AI Assistance Escalation"),
-              suggestedQuestions: [
-                "What is the MOQ for school blazers?",
-                "Request an Institutional Sample Kit",
-                "Connect on WhatsApp with a uniform specialist",
-              ],
+              suggestedQuestions: ["Which shirt brands are listed?", "Tell me about single jersey", "Request a fabric swatch"],
             });
           }
         } else {
@@ -109,11 +102,7 @@ Company data: ${JSON.stringify(companyData)}`;
             role: "assistant",
             content: reply,
             whatsappUrl: getAIEscalationUrl(userQuery, "AI Assistance Escalation"),
-            suggestedQuestions: [
-              "What is the MOQ for school blazers?",
-              "Request an Institutional Sample Kit",
-              "Connect on WhatsApp with a uniform specialist",
-            ],
+            suggestedQuestions: ["Which shirt brands are listed?", "Tell me about single jersey", "Request a fabric swatch"],
           });
         }
       } catch (err) {
@@ -130,7 +119,7 @@ Company data: ${JSON.stringify(companyData)}`;
       {
         role: "assistant",
         content:
-          "Thank you for contacting RoozTextile. Our procurement specialists are ready to assist with fabric samples, school crest embroidery, and bulk tier quotes directly on WhatsApp.",
+          "Thank you for contacting RoozTextile. Our procurement specialists are ready to assist with fabric samples, clothing brands and wholesale quotes directly on WhatsApp.",
         whatsappUrl: getAIEscalationUrl("General Inquiry"),
       },
       { status: 200 }

@@ -32,24 +32,24 @@ export default function AdminDashboardPage() {
   const initialFormState: Partial<Product> = {
     name: "",
     division: "institutional",
-    category: "uniform-sets",
-    categoryLabel: "Assembly Uniform Sets",
+    category: "t-shirts",
+    categoryLabel: "T-shirts",
     tagline: "",
     fabric: "",
     threadCount: "",
-    gsm: 200,
+    gsm: undefined,
     weave: "",
     construction: "",
-    moq: 30,
-    leadTime: "7–10 Days",
+    moq: undefined,
+    leadTime: "",
     features: [""],
     colors: [{ name: "Navy Blue", hex: "#0E1C36" }],
-    sizes: ["Age 6-8", "Age 8-10", "Age 10-12", "Senior 36-44"],
+    sizes: [],
     image: "",
     badge: "",
     description: "",
-    careInstructions: "Machine wash warm 40°C. Easy iron.",
-    embroideryOptions: ["Left chest school crest embroidery"],
+    careInstructions: "",
+    embroideryOptions: [],
   };
 
   const [formData, setFormData] = useState<Partial<Product>>(initialFormState);
@@ -173,8 +173,8 @@ export default function AdminDashboardPage() {
         features: formData.features?.filter((f) => f.trim() !== "") || [],
         embroideryOptions: formData.embroideryOptions?.filter((e) => e.trim() !== "") || [],
         sizes: formData.sizes?.filter((s) => s.trim() !== "") || [],
-        gsm: Number(formData.gsm) || 200,
-        moq: Number(formData.moq) || 30,
+        gsm: Number(formData.gsm) || undefined,
+        moq: Number(formData.moq) || undefined,
       };
 
       let res: Response;
@@ -267,8 +267,7 @@ export default function AdminDashboardPage() {
   const filteredProducts = products.filter((p) => {
     const matchCat =
       activeCategory === "all" ||
-      p.category === activeCategory ||
-      (activeCategory === "blazers" && p.category === "blazers");
+      p.category === activeCategory;
     const matchDiv = activeDivision === "all" || p.division === activeDivision;
     const matchSearch =
       searchQuery === "" ||
@@ -547,7 +546,7 @@ export default function AdminDashboardPage() {
 
                     {/* GSM Badge */}
                     <div className="absolute bottom-3 right-3 bg-black/80 backdrop-blur-md text-white text-[10px] font-mono px-2.5 py-1 rounded-full border border-white/20">
-                      {product.gsm} GSM • MOQ {product.moq}
+                      {[product.gsm && product.gsm + " GSM", product.moq && "MOQ " + product.moq].filter(Boolean).join(" · ") || "Specifications on enquiry"}
                     </div>
                   </div>
 
@@ -711,7 +710,7 @@ export default function AdminDashboardPage() {
                         type="text"
                         value={formData.image || ""}
                         onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-                        placeholder="/images/catalogue/page-2.png or https://..."
+                        placeholder="/images/showcase/shirt.webp or https://..."
                         className="w-full px-4 py-2.5 bg-[#0E141D] border border-[#2C3B4E] rounded-xl text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-[#C5A265]"
                       />
                     </div>
@@ -772,7 +771,7 @@ export default function AdminDashboardPage() {
                       Category
                     </label>
                     <select
-                      value={formData.category || "uniform-sets"}
+                      value={formData.category || "t-shirts"}
                       onChange={(e) => {
                         const cat = e.target.value as Product["category"];
                         const found = productCategories.find((c) => c.id === cat);
@@ -784,15 +783,7 @@ export default function AdminDashboardPage() {
                       }}
                       className="w-full px-4 py-2.5 bg-[#0E141D] border border-[#2C3B4E] rounded-xl text-xs text-white focus:outline-none focus:border-[#C5A265]"
                     >
-                      <option value="uniform-sets">Assembly Uniform Sets</option>
-                      <option value="house-polos">House & PT Polos</option>
-                      <option value="tracksuits">Tracksuits & Track Pants</option>
-                      <option value="blazers">Formal School Blazers</option>
-                      <option value="knitwear">Sweaters & Cardigans</option>
-                      <option value="accessories">Accessories (Ties, Belts, Socks)</option>
-                      <option value="pe-sets">Junior PE Sets</option>
-                      <option value="shirts">Shirts</option>
-                      <option value="skirts">Skirts</option>
+                      {productCategories.slice(1).map(cat => <option key={cat.id} value={cat.id}>{cat.label}</option>)}
                     </select>
                   </div>
 
@@ -837,7 +828,6 @@ export default function AdminDashboardPage() {
                     </label>
                     <input
                       type="text"
-                      required
                       value={formData.fabric || ""}
                       onChange={(e) => setFormData({ ...formData, fabric: e.target.value })}
                       placeholder="e.g. 65% Combed Cotton / 35% Poly Blend"
@@ -851,7 +841,7 @@ export default function AdminDashboardPage() {
                     </label>
                     <input
                       type="number"
-                      value={formData.gsm || 200}
+                      value={formData.gsm || ""}
                       onChange={(e) => setFormData({ ...formData, gsm: Number(e.target.value) })}
                       placeholder="200"
                       className="w-full px-4 py-2.5 bg-[#0E141D] border border-[#2C3B4E] rounded-xl text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-[#C5A265]"
@@ -890,7 +880,7 @@ export default function AdminDashboardPage() {
                     </label>
                     <input
                       type="number"
-                      value={formData.moq || 30}
+                      value={formData.moq || ""}
                       onChange={(e) => setFormData({ ...formData, moq: Number(e.target.value) })}
                       placeholder="30"
                       className="w-full px-4 py-2.5 bg-[#0E141D] border border-[#2C3B4E] rounded-xl text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-[#C5A265]"
@@ -903,7 +893,7 @@ export default function AdminDashboardPage() {
                     </label>
                     <input
                       type="text"
-                      value={formData.leadTime || "7–10 Days"}
+                      value={formData.leadTime || ""}
                       onChange={(e) => setFormData({ ...formData, leadTime: e.target.value })}
                       placeholder="e.g. 7–10 Days"
                       className="w-full px-4 py-2.5 bg-[#0E141D] border border-[#2C3B4E] rounded-xl text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-[#C5A265]"

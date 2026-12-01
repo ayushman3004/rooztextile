@@ -9,20 +9,14 @@ export default function AIChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [inputQuery, setInputQuery] = useState("");
   const [loading, setLoading] = useState(false);
-  const [hasInteracted, setHasInteracted] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
   const initialMessage: ChatMessage = {
     role: "assistant",
-    content:
-      "Greetings. I am the **RoozTextile Suiting Concierge**. I can assist you with fabric specifications (Super 130s Merino Wool, 2-Ply Egyptian Giza Cotton, Poly-Wool Twills), minimum order quantities (MOQ), luxury swatch presentation boxes, and bespoke crest or monogramming options. How may I serve your organization today?",
-    whatsappUrl: getAIEscalationUrl("Inquiry from Suiting Concierge"),
-    suggestedQuestions: [
-      "Tell me about Super 130s Merino Blazers",
-      "What is the MOQ for executive dress shirts?",
-      "What school uniforms do you manufacture?",
-      "Request a luxury fabric swatch box",
-    ],
+    content: "Browse T-shirt fibers and knits, compare shirt, suit and pant brands, or ask about fabric swatches.",
+    whatsappUrl: getAIEscalationUrl("Clothing catalogue enquiry"),
+    suggestedQuestions: ["Which T-shirt fabrics do you offer?", "Which shirt brands do you carry?", "Which brands offer pants?"],
+
   };
 
   const [messages, setMessages] = useState<ChatMessage[]>([initialMessage]);
@@ -41,7 +35,6 @@ export default function AIChatWidget() {
     const query = (textToSend || inputQuery).trim();
     if (!query || loading) return;
 
-    setHasInteracted(true);
     setInputQuery("");
 
     // Append user message
@@ -72,73 +65,39 @@ export default function AIChatWidget() {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 font-sans">
+    <div className="site-chat fixed bottom-6 right-6 z-50 font-sans">
       {/* Trigger Button - Sleek Circular Icon Button */}
       {!isOpen && (
         <div className="relative group flex items-center">
-          {/* Tooltip on Hover */}
-          <div className="absolute right-full mr-3 pointer-events-none whitespace-nowrap bg-[#11161F] text-white text-xs px-3 py-1.5 rounded-xl shadow-xl border border-white/10 font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center gap-1.5">
-            <span>AI Concierge</span>
-            <span className="text-[10px] text-[#8BA8BF]">• Ask Fabrics & Orders</span>
-          </div>
-
+          <div className="floating-contact-tooltip">Ask our concierge</div>
           <button
-            onClick={() => {
-              setIsOpen(true);
-              setHasInteracted(true);
-            }}
-            className="relative w-14 h-14 rounded-full bg-[#11161F] text-white border-2 border-[#C5A265]/60 hover:border-[#C5A265] shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer group"
-            aria-label="Open RoozTextile Suiting & Uniform Concierge"
+            onClick={() => setIsOpen(true)}
+            className="floating-contact-button floating-chat-button"
+            aria-label="Open RoozTextile Catalogue Concierge"
+            aria-expanded={isOpen}
+            aria-controls="rooz-concierge"
           >
-            {/* Subtle Outer Glow Ring */}
-            <span className="absolute -inset-1 rounded-full bg-[#C5A265]/20 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-
-            {/* Rooz Crest & Chat Icon */}
-            <div className="relative w-7 h-7 flex items-center justify-center">
-              <Image
-                src="/images/rooz-logo.png"
-                alt="Rooz Concierge"
-                width={26}
-                height={26}
-                className="object-contain filter brightness-125 group-hover:scale-110 transition-transform duration-200"
-              />
-            </div>
-
-            {/* Online Status Dot */}
-            <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-[#11161F] rounded-full flex items-center justify-center p-0.5">
-              <span className="w-full h-full bg-emerald-400 rounded-full" />
-            </span>
-
-            {/* Unread / Online badge */}
-            {!hasInteracted && (
-              <span className="absolute -top-1 -right-1 w-3 h-3 bg-[#C5A265] rounded-full ring-2 ring-[#11161F] animate-pulse" />
-            )}
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 5.75h14a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-7l-4.25 3v-3H5a2 2 0 0 1-2-2v-7.5a2 2 0 0 1 2-2Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+              <path d="M7.5 10h9M7.5 13.5h6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
           </button>
         </div>
       )}
 
       {/* Slide-Up Chat Window */}
       {isOpen && (
-        <div className="w-[360px] sm:w-[420px] h-[590px] max-h-[85vh] bg-[#FDFBF7] rounded-[2rem] shadow-2xl border border-[#E5DDD0] flex flex-col overflow-hidden animate-fadeIn">
+        <div id="rooz-concierge" className="w-[360px] sm:w-[420px] h-[590px] max-h-[85vh] bg-[#FDFBF7] rounded-[2rem] shadow-2xl border border-[#E5DDD0] flex flex-col overflow-hidden animate-fadeIn">
           {/* Header */}
           <div className="bg-[#6F8FA8] text-white p-4 border-b border-[#56758D] flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-white p-1.5 flex items-center justify-center">
-                <Image
-                  src="/images/rooz-logo.png"
-                  alt="Crest"
-                  width={22}
-                  height={22}
-                  className="object-contain"
-                />
-              </div>
+              <div className="concierge-mark" aria-hidden="true">R</div>
               <div>
                 <h3 className="font-editorial-heading text-base font-normal tracking-wide text-white flex items-center gap-1.5">
                   RoozTextile Concierge
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                 </h3>
                 <p className="text-[10px] text-white/80 uppercase tracking-widest font-light">
-                  Fine Suiting & Uniform Archives
+                  Clothing catalogue
                 </p>
               </div>
             </div>
@@ -157,7 +116,7 @@ export default function AIChatWidget() {
           </div>
 
           {/* Messages Container */}
-          <div className="flex-1 p-4 overflow-y-auto space-y-4 bg-[#FAF7F0] text-xs">
+          <div data-lenis-prevent className="flex-1 p-4 overflow-y-auto space-y-4 bg-[#FAF7F0] text-xs">
             {messages.map((msg, index) => (
               <div
                 key={index}
@@ -200,7 +159,7 @@ export default function AIChatWidget() {
                   {msg.matchedProducts && msg.matchedProducts.length > 0 && (
                     <div className="mt-3 pt-2 border-t border-[#E5DDD0] space-y-2">
                       <span className="block text-[9px] font-bold text-[#6F8FA8] uppercase tracking-wider">
-                        Matching Suiting Articles:
+                        Catalogue matches
                       </span>
                       {msg.matchedProducts.map((p, pIdx) => (
                         <div
@@ -208,14 +167,14 @@ export default function AIChatWidget() {
                           className="flex items-center gap-2 p-1.5 bg-[#FAF7F0] rounded-xl border border-[#E5DDD0]"
                         >
                           <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-neutral-300">
-                            <Image src={p.image} alt={p.name} fill className="object-cover" />
+                            {p.image && <Image src={p.image} alt={p.name} fill className="object-cover" />}
                           </div>
                           <div className="min-w-0 flex-1">
                             <div className="font-semibold text-neutral-900 truncate text-[11px]">
                               {p.name}
                             </div>
                             <div className="text-[10px] text-neutral-500">
-                              {p.gsm} GSM • MOQ: {p.moq} pcs
+                              {p.categoryLabel}
                             </div>
                           </div>
                         </div>
@@ -261,7 +220,7 @@ export default function AIChatWidget() {
                 <span className="w-1.5 h-1.5 rounded-full bg-[#6F8FA8] animate-bounce" />
                 <span className="w-1.5 h-1.5 rounded-full bg-[#6F8FA8] animate-bounce delay-100" />
                 <span className="w-1.5 h-1.5 rounded-full bg-[#6F8FA8] animate-bounce delay-200" />
-                <span>Consulting suiting archives & fabric specs...</span>
+                <span>Checking the fabric catalogue…</span>
               </div>
             )}
             <div ref={messagesEndRef} />
@@ -279,7 +238,7 @@ export default function AIChatWidget() {
               type="text"
               value={inputQuery}
               onChange={(e) => setInputQuery(e.target.value)}
-              placeholder="Ask about Super 130s, Giza cotton, blazers..."
+              placeholder="Ask about T-shirt fabrics or clothing brands…"
               className="flex-1 px-3.5 py-2 text-xs bg-[#FAF7F0] border border-[#D3CBBF] rounded-full focus:outline-none focus:border-[#6F8FA8] text-[#11161F]"
             />
             <button

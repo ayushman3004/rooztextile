@@ -42,7 +42,7 @@ export default function DraggableWhatsAppButton() {
 
   const openWhatsApp = () => {
     const url = getWhatsAppUrl(
-      `Hello ${companyData.name}, I would like to inquire about your school uniform catalogue and wholesale pricing.`
+      `Hello ${companyData.name}, I would like to inquire about your fabric catalogue and wholesale pricing.`
     );
     window.open(url, "_blank", "noopener,noreferrer");
   };
@@ -179,29 +179,19 @@ export default function DraggableWhatsAppButton() {
         <button
           onMouseDown={handleMouseDown}
           onTouchStart={handleTouchStart}
+          onClick={(event) => { if (event.detail === 0) openWhatsApp(); }}
           aria-label="Contact RoozTextile on WhatsApp (Draggable)"
-          className={`relative w-14 h-14 rounded-full bg-gradient-to-tr from-[#25D366] to-[#1EBE5D] text-white shadow-2xl flex items-center justify-center border-2 border-white/80 transition-transform duration-150 active:scale-95 ${
-            isDragging ? "cursor-grabbing scale-110 shadow-emerald-500/50" : "cursor-grab hover:scale-105"
-          }`}
+          className={`floating-contact-button ${isDragging ? "is-dragging" : ""}`}
         >
-          {/* Subtle Outer Ping Ring */}
-          {!isDragging && (
-            <span className="absolute -inset-1 rounded-full bg-[#25D366] opacity-30 animate-ping pointer-events-none" />
-          )}
-
           {/* Official WhatsApp SVG Logo */}
           <svg
-            className="w-7 h-7 fill-white drop-shadow-sm shrink-0"
+            className="w-7 h-7 fill-current shrink-0"
             viewBox="0 0 24 24"
             xmlns="http://www.w3.org/2000/svg"
           >
             <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.187-2.59-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.2.534 1.287.043.087.072.188.014.303-.058.116-.087.188-.173.289l-.26.303c-.087.086-.177.18-.076.354.101.173.449.741.964 1.201.662.591 1.221.774 1.394.86.173.086.274.072.375-.044.102-.115.433-.505.549-.679.116-.173.231-.144.39-.086s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824zm-3.392-10.416c-4.283 0-7.766 3.483-7.766 7.766 0 1.37.356 2.656.974 3.774l-1.034 3.778 3.865-1.014c1.077.587 2.316.924 3.636.924 4.283 0 7.766-3.483 7.766-7.766 0-4.283-3.483-7.766-7.766-7.766zm0 14.075c-1.157 0-2.287-.311-3.271-.9l-.234-.139-2.431.637.649-2.37-.153-.244c-.646-1.026-.987-2.213-.987-3.43 0-3.479 2.831-6.31 6.31-6.31s6.31 2.831 6.31 6.31-2.831 6.31-6.31 6.31z" />
           </svg>
 
-          {/* Mini Status Online Indicator */}
-          <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-[#11161F] rounded-full flex items-center justify-center p-0.5">
-            <span className="w-full h-full bg-emerald-400 rounded-full" />
-          </span>
         </button>
       </div>
     </div>

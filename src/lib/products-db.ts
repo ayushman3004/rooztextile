@@ -1,7 +1,9 @@
 import { getDb } from "./mongodb";
+import { suitingBrands } from "@/data/suitings";
 import { Product, productsData } from "@/data/products";
 
-const COLLECTION_NAME = "products";
+// An independent collection retires the uniform catalogue without erasing historical records.
+const COLLECTION_NAME = "apparel_catalogue";
 
 /**
  * Normalizes MongoDB document into a typed Product object
@@ -16,26 +18,33 @@ function docToProduct(doc: any): Product {
 }
 
 /**
- * Seed MongoDB collection with default products if empty
+ * Initialize this edition once while preserving subsequent admin edits and deletions.
  */
-export async function seedProductsIfEmpty(): Promise<boolean> {
+export async function ensureApparelCatalogue(): Promise<boolean> {
   const db = await getDb();
   if (!db) return false;
 
   try {
     const coll = db.collection(COLLECTION_NAME);
-    const count = await coll.countDocuments();
-    if (count === 0) {
-      console.log(`[RoozTextile DB] Seeding ${productsData.length} products into MongoDB...`);
-      const docsToInsert = productsData.map((p) => ({
-        ...p,
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      }));
-      await coll.insertMany(docsToInsert);
-      console.log("[RoozTextile DB] Seeding complete!");
-      return true;
-    }
+    const editions = db.collection<{ _id: string }>("catalogue_editions");
+    const edition = COLLECTION_NAME + ":suiting-brands-1";
+    if (await editions.findOne({ _id: edition })) return true;
+    const previousEdition = await editions.findOne({ _id: COLLECTION_NAME });
+    const additions = previousEdition
+      ? productsData.filter(p => p.category !== "shirts" && p.brand && suitingBrands.includes(p.brand))
+      : productsData;
+
+    await coll.createIndex({ id: 1 }, { unique: true });
+    // Set only on insert so concurrent workers and retries preserve edited records.
+    await coll.bulkWrite(additions.map(product => ({
+      updateOne: {
+        filter: { id: product.id },
+        update: { $setOnInsert: { ...product, createdAt: new Date(), updatedAt: new Date() } },
+        upsert: true,
+      },
+    })));
+    await editions.updateOne({ _id: edition }, { $setOnInsert: { _id: edition } }, { upsert: true });
+    return true;
   } catch (err) {
     console.error("[RoozTextile DB] Seeding check failed:", err);
   }
@@ -48,35 +57,21 @@ export async function seedProductsIfEmpty(): Promise<boolean> {
 export async function getAllProducts(category?: string, query?: string): Promise<Product[]> {
   const db = await getDb();
 
-  let products: Product[] = [];
+  let products: Product[] = [...productsData];
 
   if (db) {
     try {
-      await seedProductsIfEmpty();
+      if (!await ensureApparelCatalogue()) throw new Error("Catalogue initialization failed");
       const coll = db.collection(COLLECTION_NAME);
       const docs = await coll.find({}).sort({ createdAt: -1 }).toArray();
-      if (docs.length > 0) {
-        products = docs.map(docToProduct);
-      }
+      products = docs.map(docToProduct);
     } catch (err) {
       console.error("[RoozTextile DB] Failed to query MongoDB products, using static fallback:", err);
     }
   }
 
-  // Fallback to static catalog if DB returned nothing or is unavailable
-  if (products.length === 0) {
-    products = [...productsData];
-  }
-
-  // Apply filters if provided
   if (category && category !== "all") {
-    products = products.filter((p) => {
-      if (category === "blazers") return p.category === "blazers";
-      if (category === "school-blazers") return p.category === "blazers";
-      if (category === "school-shirts") return p.category === "uniform-sets" || p.category === "shirts";
-      if (category === "school-skirts") return p.category === "uniform-sets" || p.category === "skirts";
-      return p.category === category;
-    });
+    products = products.filter(product => product.category === category);
   }
 
   if (query && query.trim() !== "") {
@@ -103,10 +98,11 @@ export async function getProductById(idOrSlug: string): Promise<Product | null> 
   if (db) {
     try {
       const coll = db.collection(COLLECTION_NAME);
+      if (!await ensureApparelCatalogue()) throw new Error("Catalogue initialization failed");
       const doc = await coll.findOne({
         $or: [{ id: idOrSlug }, { slug: idOrSlug }],
       });
-      if (doc) return docToProduct(doc);
+      return doc ? docToProduct(doc) : null;
     } catch (err) {
       console.error("[RoozTextile DB] Error fetching product by ID:", err);
     }
@@ -127,7 +123,7 @@ export async function createProduct(data: Partial<Product>): Promise<Product> {
   }
 
   // Ensure default admin & seed before adding
-  await seedProductsIfEmpty();
+  await ensureApparelCatalogue();
 
   const id = data.id || `prod-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
   const slug =
@@ -144,23 +140,26 @@ export async function createProduct(data: Partial<Product>): Promise<Product> {
     slug,
     name: data.name || "Untitled Product",
     division: data.division || "institutional",
-    category: data.category || "uniform-sets",
-    categoryLabel: data.categoryLabel || "Assembly Uniform Sets",
+    category: data.category || "t-shirts",
+    categoryLabel: data.categoryLabel || "T-shirts",
     tagline: data.tagline || "",
-    fabric: data.fabric || "Custom Mill Fabric Blend",
+    fabric: data.fabric || "",
     threadCount: data.threadCount || "",
-    gsm: Number(data.gsm) || 200,
-    weave: data.weave || "Precision Mill Twill",
+    gsm: Number(data.gsm) || undefined,
+    weave: data.weave || "",
     construction: data.construction || "",
-    moq: Number(data.moq) || 30,
-    leadTime: data.leadTime || "7–10 Days",
+    moq: Number(data.moq) || undefined,
+    leadTime: data.leadTime || "",
     features: Array.isArray(data.features) ? data.features : [],
     colors: Array.isArray(data.colors) ? data.colors : [{ name: "Standard", hex: "#11161F" }],
     sizes: Array.isArray(data.sizes) ? data.sizes : ["S", "M", "L", "XL"],
-    image: data.image || "/images/boys-uniform.jpg",
+    image: data.image || "/images/showcase/tshirt.webp",
+    video: data.video,
+    brand: data.brand,
+    fabricGroup: data.fabricGroup,
     badge: data.badge || "",
     description: data.description || "",
-    careInstructions: data.careInstructions || "Machine wash warm. Easy care.",
+    careInstructions: data.careInstructions || "",
     embroideryOptions: Array.isArray(data.embroideryOptions) ? data.embroideryOptions : [],
   };
 
@@ -185,18 +184,7 @@ export async function updateProduct(id: string, updates: Partial<Product>): Prom
 
   const coll = db.collection(COLLECTION_NAME);
 
-  // If document doesn't exist in DB yet (e.g. from static catalog), insert it first!
-  const existing = await coll.findOne({ id });
-  if (!existing) {
-    const staticItem = productsData.find((p) => p.id === id);
-    if (staticItem) {
-      await coll.insertOne({
-        ...staticItem,
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      });
-    }
-  }
+  await ensureApparelCatalogue();
 
   // Sanitize numeric fields
   const cleanUpdates: Record<string, unknown> = {
@@ -231,7 +219,7 @@ export async function deleteProduct(id: string): Promise<boolean> {
   const coll = db.collection(COLLECTION_NAME);
 
   // If deleting an item that only existed in static catalog, ensure all other static items are saved
-  await seedProductsIfEmpty();
+  await ensureApparelCatalogue();
 
   const res = await coll.deleteOne({ id });
   return res.deletedCount > 0;

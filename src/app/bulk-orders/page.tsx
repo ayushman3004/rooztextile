@@ -9,7 +9,7 @@ export default function BulkOrdersPage() {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
 
   return (
-    <main className="w-full bg-[#FDFBF7] text-[#11161F]">
+    <main className="site-editorial w-full bg-[#FDFBF7] text-[#11161F]">
       {/* 1. HERO SECTION (Inspired by Image 1 & 5) */}
       <section className="relative w-full min-h-[50vh] sm:min-h-[58vh] flex items-center justify-center overflow-hidden bg-[#11161F] text-white">
         <div className="absolute inset-0 z-0">

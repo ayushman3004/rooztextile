@@ -23,26 +23,10 @@ export function getWhatsAppUrl(message: string, customPhone?: string): string {
 export function getProductInquiryUrl(product: {
   name: string;
   categoryLabel: string;
-  moq: number;
   fabric: string;
-  division?: string;
 }): string {
-  const isExec = product.division === "executive";
-  const text = `*${isExec ? "Executive Suiting & Wholesale Inquiry" : "Institutional Wholesale Inquiry"} — RoozTextile*
-
-Hello RoozTextile Concierge,
-I am inquiring regarding wholesale manufacturing / bulk orders for:
-• *Garment:* ${product.name}
-• *Collection:* ${product.categoryLabel}
-• *Fabric Spec:* ${product.fabric}
-• *Minimum Order Qty:* ${product.moq} units
-
-Please provide your formal wholesale quotation sheet, fabric swatch availability, and production lead times.
-
-*Company / Institution Name:* 
-*Estimated Quantity Required:* 
-*City / Delivery Location:* `;
-
+  const text = `Hello RoozTextile, I am interested in ${product.name} from your ${product.categoryLabel} collection.
+Please share available articles, swatches, minimum quantity, wholesale pricing and delivery times.`;
   return getWhatsAppUrl(text);
 }
 
@@ -61,9 +45,9 @@ export function getSampleKitUrl(params?: {
       ? "Executive Suiting & Giza Cotton Swatch Box"
       : params?.division === "institutional"
       ? "Institutional Uniform & Blazer Sizing Kit"
-      : "Complete Mill Swatch Archive (Executive & Institutional)";
+      : "Clothing catalogue swatches";
 
-  const articles = params?.articles?.length ? params.articles.join(", ") : "Blazers, Shirts & Fabric Swatches";
+  const articles = params?.articles?.length ? params.articles.join(", ") : "T-shirts, Shirts, Suits & Pants";
 
   const text = `*Luxury Swatch Box & Sample Request — RoozTextile*
 

@@ -10,8 +10,8 @@ export default function ContactPage() {
   const [city, setCity] = useState("");
   const [contactName, setContactName] = useState("");
   const [phone, setPhone] = useState("");
-  const [orderType, setOrderType] = useState("Executive Super 130s Merino Blazers");
-  const [quantityRange, setQuantityRange] = useState("50 - 200 units");
+  const [orderType, setOrderType] = useState("T-shirts");
+  const [quantityRange, setQuantityRange] = useState("50–200 pieces");
   const [requirements, setRequirements] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
@@ -30,7 +30,7 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="w-full bg-[#FDFBF7] text-[#11161F]">
+    <main className="site-editorial w-full bg-[#FDFBF7] text-[#11161F]">
       {/* 1. HERO SPLIT SECTION (Matching Image 3 exactly) */}
       <section className="py-20 sm:py-28 bg-[#6F8FA8] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -216,16 +216,11 @@ export default function ContactPage() {
                     </label>
                     <select
                       value={orderType}
-                      onChange={(e) => setOrderType(e.target.value)}
-                      className="w-full px-4 py-3 bg-[#FDFBF7] border border-[#D3CBBF] rounded-full text-xs focus:border-[#6F8FA8] focus:outline-none text-[#11161F]"
-                    >
-                      <option value="Super 130s Merino Worsted Blazers">Super 130s Merino Worsted Blazers</option>
-                      <option value="2-Ply Egyptian Giza Cotton Shirts">2-Ply Egyptian Giza Cotton Shirts</option>
-                      <option value="School Blazers (280-310 GSM Poly-Wool)">School Blazers (280–310 GSM)</option>
-                      <option value="School Oxford Shirts & Knife-Pleat Skirts">School Shirts & Pleated Skirts</option>
-                      <option value="Custom Woven Jacquard Ties">Custom Woven Jacquard Ties</option>
-                      <option value="Complete Corporate Wardrobe Program">Corporate Suiting Program</option>
-                    </select>
+                      onChange={e => setOrderType(e.target.value)}
+                      className="w-full rounded-full border border-[#D3CBBF] bg-white px-4 py-2.5 text-xs"
+                      >
+                {["T-shirts", "Shirts", "Suits", "Pants", "Multiple collections"].map(item => <option key={item}>{item}</option>)}
+              </select>
                   </div>
 
                   <div>
@@ -234,14 +229,11 @@ export default function ContactPage() {
                     </label>
                     <select
                       value={quantityRange}
-                      onChange={(e) => setQuantityRange(e.target.value)}
-                      className="w-full px-4 py-3 bg-[#FDFBF7] border border-[#D3CBBF] rounded-full text-xs focus:border-[#6F8FA8] focus:outline-none text-[#11161F]"
-                    >
-                      <option value="20 - 50 pieces (Executive Boutique MOQ)">20 – 50 units (Executive MOQ)</option>
-                      <option value="50 - 200 pieces (Corporate / Grade Set)">50 – 200 units (Corporate Batch)</option>
-                      <option value="200 - 500 pieces (Full Enterprise Batch)">200 – 500 units (Enterprise Batch)</option>
-                      <option value="500 - 2000+ pieces (Mega Campus / Multi-Branch)">500 – 2,000+ units (Group Order)</option>
-                    </select>
+                      onChange={e => setQuantityRange(e.target.value)}
+                      className="w-full rounded-full border border-[#D3CBBF] bg-white px-4 py-2.5 text-xs"
+                      >
+                {["Under 50 pieces", "50–200 pieces", "201–500 pieces", "More than 500 pieces"].map(item => <option key={item}>{item}</option>)}
+              </select>
                   </div>
                 </div>
 
@@ -253,7 +245,7 @@ export default function ContactPage() {
                     rows={3}
                     value={requirements}
                     onChange={(e) => setRequirements(e.target.value)}
-                    placeholder="e.g. Super 130s navy blazers with genuine horn buttons and custom silk inner lining."
+                    placeholder="e.g. Ringspun cotton tees or Raymond trouser swatches for a wholesale order."
                     className="w-full px-4 py-3 bg-[#FDFBF7] border border-[#D3CBBF] rounded-[1.5rem] text-xs focus:border-[#6F8FA8] focus:outline-none text-[#11161F]"
                   />
                 </div>
