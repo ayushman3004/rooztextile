@@ -5,8 +5,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { fabricGroups, productCategories, productsData, type Product } from "@/data/products";
+import { pantsFabricSections, type FabricGuideSection } from "@/data/pants-fabrics";
+import { shirtFabricSections } from "@/data/shirt-fabrics";
+import { suitFabricSections } from "@/data/suit-fabrics";
+import { shirtReferences } from "@/data/shirt-references";
+import { suitReferences } from "@/data/suit-references";
+import { pantsReferences } from "@/data/pants-references";
 import { suitCollectionPhoto, suitingPhotos } from "@/data/suitings";
 import ProductCard from "@/components/ProductCard";
+import FabricGuide from "@/components/FabricGuide";
 import ProductModal from "@/components/ProductModal";
 import QuoteBuilderModal from "@/components/QuoteBuilderModal";
 import "./catalogue.css";
@@ -15,6 +22,18 @@ const aliases: Record<string, string> = {
   "house-polos": "t-shirts", "pe-sets": "t-shirts", "school-shirts": "shirts",
   "uniform-sets": "shirts", tracksuits: "pants",
 };
+
+function filterGuide(sections: FabricGuideSection[], term: string, searchLabel: string): FabricGuideSection[] {
+  return sections.map(section => ({
+    ...section,
+    groups: section.groups.map(group => ({
+      ...group,
+      entries: group.entries.filter(entry =>
+        [section.heading, group.name, entry.name, entry.description, searchLabel].join(" ").toLowerCase().includes(term)
+      ),
+    })).filter(group => group.entries.length > 0),
+  })).filter(section => section.groups.length > 0);
+}
 
 function Catalogue() {
   const params = useSearchParams();
@@ -41,12 +60,15 @@ function Catalogue() {
   );
   const showSuitCover = category === "suits" || category === "pants";
   const tees = matches.filter(p => p.category === "t-shirts");
+  const pantsSections = category === "all" || category === "pants" ? filterGuide(pantsFabricSections, term, "pants trousers") : [];
+  const shirtSections = category === "all" || category === "shirts" ? filterGuide(shirtFabricSections, term, "shirts shirting") : [];
+  const suitSections = category === "all" || category === "suits" ? filterGuide(suitFabricSections, term, "suits suiting jackets") : [];
   return (
     <main className="material-catalogue">
       <header className="catalogue-intro">
         <div className="catalogue-intro-copy">
           <h1>The fabric<br /><em>catalogue.</em></h1>
-          <p>Compare T-shirt fibers and knits, or browse shirt, suit and trouser fabrics by brand.</p>
+          <p>Explore fabrics for T-shirts, shirts, suits and trousers, or browse fabrics by brand.</p>
           <button className="catalogue-cta" onClick={() => setQuote(true)}>Request a wholesale quote ↗</button>
         </div>
         <div className="catalogue-cover">
@@ -70,7 +92,7 @@ function Catalogue() {
 
         {tees.length > 0 && <section className="fabric-index">
           <h2>T-shirt fabric library</h2>
-          <p>Fiber content describes the yarn. Knit structure describes how its loops fit together. Select a sample for its image, video preview and enquiry details.</p>
+          <p>Fiber content describes the yarn. Knit structure describes how its loops fit together. Photos are reference examples, not RoozTextile stock; where noted, the pictured shirt’s fabric is unverified. Select a sample for details and enquiries.</p>
           {[...fabricGroups, "Other fabrics"].map(group => {
             const items = tees.filter(p => (p.fabricGroup || "Other fabrics") === group);
             if (!items.length) return null;
@@ -80,6 +102,16 @@ function Catalogue() {
             </section>;
           })}
         </section>}
+
+        <FabricGuide id="shirt-library-title" eyebrow="MATERIAL GUIDE / SHIRTS" title="shirt"
+          description="Explore fibers, constructions and finishes for shirts. These are reference photos, not RoozTextile stock; where noted, the pictured shirt’s fabric or finish is unverified. Ask us about availability and swatches."
+          enquiryCategory="shirts" sections={shirtSections} references={shirtReferences} />
+        <FabricGuide id="suit-library-title" eyebrow="MATERIAL GUIDE / SUITS" title="suiting"
+          description="Explore fibers, constructions, patterns and finishes for suits. Photos are reference examples, not RoozTextile stock; where noted, the pictured garment’s fabric or finish is unverified. Ask us about availability and swatches."
+          enquiryCategory="suits" sections={suitSections} references={suitReferences} />
+        <FabricGuide id="pants-library-title" eyebrow="MATERIAL GUIDE / PANTS & TROUSERS" title="trouser"
+          description="Explore fibers, constructions and finishes for trousers. Photos are reference examples, not RoozTextile stock; where noted, the pictured garment’s fabric or finish is unverified. Ask us about availability and swatches."
+          enquiryCategory="pants and trousers" sections={pantsSections} references={pantsReferences} />
 
         {productCategories.filter(item => ["shirts", "suits", "pants"].includes(item.id)).map(({ id: key, label }) => {
           const entries = matches.filter(p => p.category === key);
@@ -105,7 +137,7 @@ function Catalogue() {
             </div>
           </section>;
         })}
-        {!matches.length && <div className="empty-fabrics" role="status"><p>No matching fabrics or brands in this collection.</p>
+        {!matches.length && !pantsSections.length && !shirtSections.length && !suitSections.length && <div className="empty-fabrics" role="status"><p>No matching fabrics or brands in this collection.</p>
           <Link href="/products#browse" onClick={() => setQuery("")}>Show all collections</Link></div>}
       </div>
       <ProductModal product={selected} onClose={() => setSelected(null)} />

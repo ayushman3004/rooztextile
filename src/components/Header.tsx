@@ -1,237 +1,76 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { productCategories } from "@/data/products";
 import { companyData } from "@/data/company";
-import WhatsAppButton from "./WhatsAppButton";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
+
+const companyLinks = [
+  { href: "/bulk-orders", label: "Bulk supply" },
+  { href: "/about", label: "Our story" },
+  { href: "/contact", label: "Contact" },
+];
+
+const enquiryUrl = getWhatsAppUrl("Hello RoozTextile, I would like to inquire about the wholesale clothing catalogue.");
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="site-header sticky top-0 z-40 w-full bg-[#FDFBF7]/90 backdrop-blur-md border-b border-[#E5DDD0] transition-all duration-200">
-      {/* Top Infinite Marquee Announcement Bar */}
-      <div className="bg-[#11161F] text-[#E2EAF0] text-[10px] sm:text-[11px] py-2 overflow-hidden border-b border-neutral-800/80 relative marquee-container cursor-default select-none">
-        <style
-          dangerouslySetInnerHTML={{
-            __html: `
-              @keyframes marqueeContinuous {
-                0% { transform: translate3d(0, 0, 0); -webkit-transform: translate3d(0, 0, 0); }
-                100% { transform: translate3d(-100%, 0, 0); -webkit-transform: translate3d(-100%, 0, 0); }
-              }
-              @-webkit-keyframes marqueeContinuous {
-                0% { -webkit-transform: translate3d(0, 0, 0); }
-                100% { -webkit-transform: translate3d(-100%, 0, 0); }
-              }
-              .marquee-track {
-                display: flex !important;
-                flex-shrink: 0 !important;
-                min-width: 100%;
-                animation: marqueeContinuous 30s linear infinite !important;
-                -webkit-animation: marqueeContinuous 30s linear infinite !important;
-                will-change: transform;
-              }
-              @media (hover: hover) and (pointer: fine) {
-                .marquee-container:hover .marquee-track {
-                  animation-play-state: paused !important;
-                  -webkit-animation-play-state: paused !important;
-                }
-              }
-            `,
-          }}
-        />
-        {/* Left & Right subtle edge fade gradients */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-16 bg-gradient-to-r from-[#11161F] to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-16 bg-gradient-to-l from-[#11161F] to-transparent z-10" />
-
-        <div className="flex flex-nowrap w-max">
-          {/* Primary Track */}
-          <div className="marquee-track animate-marquee flex items-center shrink-0">
-            {[
-              { text: "ROOZTEXTILE · BURDWAN, WEST BENGAL", highlight: false },
-              { text: "WHOLESALE T-SHIRTS, SHIRTS, SUITS & PANTS", highlight: true },
-              { text: `CONCIERGE: ${companyData.displayPhone}`, href: `tel:${companyData.phone}`, isLink: true, highlight: false },
-              { text: "ESTABLISHED IN 1994", highlight: false },
-              { text: "EXPLORE THE FABRIC CATALOGUE", highlight: true },
-              { text: "ENQUIRE ABOUT FABRIC SWATCHES", highlight: false },
-            ].map((item, idx) => (
-              <div key={`m1-${idx}`} className="flex items-center">
-                {item.isLink ? (
-                  <a
-                    href={item.href}
-                    className="text-[#8BA8BF] hover:text-white transition-colors font-medium tracking-widest uppercase inline-flex items-center"
-                  >
-                    {item.text}
-                  </a>
-                ) : (
-                  <span
-                    className={`tracking-widest uppercase ${item.highlight ? "text-white font-medium" : "text-neutral-400 font-light"
-                      }`}
-                  >
-                    {item.text}
-                  </span>
-                )}
-                <span className="mx-6 text-[10px] text-[#C5A265]/70 select-none">✦</span>
-              </div>
-            ))}
-          </div>
-
-          {/* Duplicate Track for Seamless Infinite Scrolling */}
-          <div className="marquee-track animate-marquee flex items-center shrink-0" aria-hidden="true">
-            {[
-              { text: "ROOZTEXTILE · BURDWAN, WEST BENGAL", highlight: false },
-              { text: "WHOLESALE T-SHIRTS, SHIRTS, SUITS & PANTS", highlight: true },
-              { text: `CONCIERGE: ${companyData.displayPhone}`, href: `tel:${companyData.phone}`, isLink: true, highlight: false },
-              { text: "ESTABLISHED IN 1994", highlight: false },
-              { text: "EXPLORE THE FABRIC CATALOGUE", highlight: true },
-              { text: "ENQUIRE ABOUT FABRIC SWATCHES", highlight: false },
-            ].map((item, idx) => (
-              <div key={`m2-${idx}`} className="flex items-center">
-                {item.isLink ? (
-                  <a
-                    href={item.href}
-                    tabIndex={-1}
-                    className="text-[#8BA8BF] hover:text-white transition-colors font-medium tracking-widest uppercase inline-flex items-center"
-                  >
-                    {item.text}
-                  </a>
-                ) : (
-                  <span
-                    className={`tracking-widest uppercase ${item.highlight ? "text-white font-medium" : "text-neutral-400 font-light"
-                      }`}
-                  >
-                    {item.text}
-                  </span>
-                )}
-                <span className="mx-6 text-[10px] text-[#C5A265]/70 select-none">✦</span>
-              </div>
-            ))}
-          </div>
-        </div>
+    <header className="site-header sticky top-0 z-40 w-full">
+      <div className="header-topline">
+        <span>TEXTILES FOR EVERYDAY LIFE / EST. 1994</span>
+        <a href={`tel:${companyData.phone}`}>BURDWAN, WEST BENGAL <span aria-hidden="true">·</span> {companyData.displayPhone}</a>
       </div>
+      <div className="header-main">
+        <Link href="/" className="header-brand" onClick={() => setMobileMenuOpen(false)} aria-label="RoozTextile home">
+          <span>RoozTextile</span>
+          <small>EST. 1994</small>
+        </Link>
 
-      {/* Main Minimalist Editorial Navbar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Left: Navigation links */}
-          <nav className="hidden md:flex items-center gap-5 text-xs uppercase tracking-widest font-medium text-[#11161F]">
-            {productCategories.map(cat => (
-              <Link key={cat.id} href={cat.id === "all" ? "/products" : "/products?category=" + cat.id} className="hover:text-[#6F8FA8] transition">
-                {cat.id === "all" ? "Catalogue" : cat.label}
-              </Link>
-            ))}
-          </nav>
-
-          {/* Center: Delicate Editorial Logo (inspired by 'bhat & rao') */}
-          <Link href="/" className="flex flex-col items-center group py-1">
-            <span className="font-serif-brand text-2xl sm:text-3xl tracking-tight text-[#11161F] group-hover:text-[#6F8FA8] transition-colors">
-              RoozTextile
-            </span>
-            <span className="text-[9px] uppercase tracking-[0.25em] text-[#7392A8] font-medium -mt-0.5">
-              Est. 1994
-            </span>
-          </Link>
-
-          {/* Right: Actions */}
-          <div className="hidden md:flex items-center gap-4">
-            <Link
-              href="/bulk-orders"
-              className="text-xs uppercase tracking-widest font-medium text-[#11161F] hover:text-[#6F8FA8] transition"
-            >
-              Bulk Supply
-            </Link>
-            <Link
-              href="/about"
-              className="text-xs uppercase tracking-widest font-medium text-[#11161F] hover:text-[#6F8FA8] transition"
-            >
-              Heritage
-            </Link>
-            <Link
-              href="/contact"
-              className="text-xs uppercase tracking-widest font-medium text-[#11161F] hover:text-[#6F8FA8] transition"
-            >
-              Contact
-            </Link>
-            <WhatsAppButton
-              message="Hello RoozTextile Concierge, I would like to inquire regarding the wholesale clothing catalogue."
-              label="Inquire"
-              size="sm"
-              variant="secondary"
-              pulse={true}
-              className="px-4 py-2 text-[11px] uppercase tracking-wider font-bold shadow-md"
-            />
-          </div>
-
-          {/* Mobile menu button */}
-          <div className="flex md:hidden items-center gap-3">
-            <WhatsAppButton
-              message="Hello RoozTextile, I would like to discuss T-shirts, shirts, suits and pants."
-              label="WhatsApp"
-              size="sm"
-              variant="secondary"
-              pulse={true}
-              className="text-[10px] px-3 py-1.5 font-bold shadow-sm"
-            />
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-[#11161F] hover:text-[#6F8FA8] transition"
-              aria-label="Toggle menu"
-            >
-              {mobileMenuOpen ? (
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              ) : (
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              )}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div data-lenis-prevent className="md:hidden border-t border-[#E5DDD0] bg-[#FDFBF7] px-6 pt-4 pb-8 space-y-4 shadow-xl">
-          {productCategories.map(cat => (
-            <Link key={cat.id} href={cat.id === "all" ? "/products" : "/products?category=" + cat.id}
-              onClick={() => setMobileMenuOpen(false)} className="block text-sm uppercase tracking-widest font-medium">
-              {cat.id === "all" ? "Catalogue" : cat.label}
+        <nav className="header-nav" aria-label="Main navigation">
+          {productCategories.map((category) => (
+            <Link key={category.id} href={category.id === "all" ? "/products" : `/products?category=${category.id}`}>
+              {category.id === "all" ? "Catalogue" : category.label}
             </Link>
           ))}
-          <Link
-            href="/bulk-orders"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-sm uppercase tracking-widest font-medium text-[#11161F]"
-          >
-            Bulk Supply
-          </Link>
-          <Link
-            href="/about"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-sm uppercase tracking-widest font-medium text-[#11161F]"
-          >
-            Mill & Heritage
-          </Link>
-          <Link
-            href="/contact"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-sm uppercase tracking-widest font-medium text-[#11161F]"
-          >
-            Contact
-          </Link>
-          <div className="pt-2">
-            <WhatsAppButton
-              message="Hello RoozTextile Concierge, I would like to inquire regarding wholesale manufacturing."
-              label="WhatsApp Concierge"
-              variant="secondary"
-              pulse={true}
-              className="w-full text-center py-3 text-xs uppercase tracking-wider font-bold shadow-md"
-            />
-          </div>
-        </div>
+          <span className="header-nav-divider" aria-hidden="true" />
+          {companyLinks.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
+        </nav>
+
+        <a className="header-enquire" href={enquiryUrl} target="_blank" rel="noopener noreferrer">
+          Enquire <span aria-hidden="true">↗</span>
+        </a>
+        <button
+          className="header-menu-button"
+          type="button"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-navigation"
+        >
+          <span>{mobileMenuOpen ? "Close" : "Menu"}</span>
+          {mobileMenuOpen ? (
+            <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeWidth="1.5" d="M6 18 18 6M6 6l12 12" /></svg>
+          ) : (
+            <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeWidth="1.5" d="M3 8h18M3 16h18" /></svg>
+          )}
+        </button>
+      </div>
+
+      {mobileMenuOpen && (
+        <nav id="mobile-navigation" data-lenis-prevent className="header-mobile-nav" aria-label="Mobile navigation">
+          <p>EXPLORE THE COLLECTION</p>
+          {productCategories.map((category) => (
+            <Link key={category.id} href={category.id === "all" ? "/products" : `/products?category=${category.id}`} onClick={() => setMobileMenuOpen(false)}>
+              {category.id === "all" ? "Catalogue" : category.label}<span aria-hidden="true">↗</span>
+            </Link>
+          ))}
+          <p>ROOZTEXTILE</p>
+          {companyLinks.map((link) => <Link key={link.href} href={link.href} onClick={() => setMobileMenuOpen(false)}>{link.label}<span aria-hidden="true">↗</span></Link>)}
+          <a className="header-mobile-enquire" href={enquiryUrl} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span aria-hidden="true">↗</span></a>
+        </nav>
       )}
     </header>
   );

@@ -64,3 +64,33 @@
 .brand-entry-name { flex: 1; }
 .brand-thumbnail { width: 4.25rem; height: 3.25rem; object-fit: cover; }
 .sample-sheet.sample-without-media { grid-template-columns: 1fr; }
+
+/* Trouser fabric reference */
+.pants-fabric-library { padding-top: clamp(4rem, 7vw, 7rem); }
+.pants-library-intro { display: flex; align-items: end; justify-content: space-between; gap: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #aeb9ad; }
+.pants-library-eyebrow { color: #75887a; font-size: .66rem; font-weight: 700; letter-spacing: .16em; margin-bottom: 1.3rem; }
+.pants-library-intro h2 em { color: #89988b; font-weight: 400; }
+.pants-library-intro > p { max-width: 21rem; color: #59675e; font-size: .9rem; line-height: 1.75; }
+.pants-library-section { margin-top: 3.5rem; }
+.pants-library-section > h3 { font-size: .73rem; letter-spacing: .15em; text-transform: uppercase; font-weight: 700; color: #677d6d; }
+.pants-library-group { margin-top: 2.5rem; }
+.pants-library-group h4 { font-family: var(--font-serif), Georgia, serif; font-size: clamp(1.7rem, 2.3vw, 2.5rem); letter-spacing: -.035em; margin-bottom: 1rem; }
+.pants-library-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #d5dbd0; border: 1px solid #d5dbd0; }
+.pants-fabric-card { display: flex; flex-direction: column; align-items: flex-start; min-height: 13rem; padding: clamp(1.3rem, 2.2vw, 2rem); background: #f5f5ee; }
+.pants-fabric-card h5 { color: #1d3027; font-size: 1.05rem; font-weight: 650; }
+.pants-fabric-card > p { color: #59675e; font-size: .86rem; line-height: 1.7; margin: .75rem 0 1.5rem; }
+.pants-fabric-links { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; margin-top: auto; }
+.pants-fabric-links a { color: #304d3c; font-size: .75rem; font-weight: 650; text-decoration: underline; text-underline-offset: .22em; }
+.pants-fabric-links a:hover { color: #748d79; }
+@media (max-width: 959px) { .pants-library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 650px) {
+  .pants-library-intro { align-items: start; flex-direction: column; }
+  .pants-library-grid { grid-template-columns: 1fr; }
+  .pants-fabric-card { min-height: 0; }
+}
+.pants-fabric-figure { width: 100%; margin-bottom: 1.25rem; }
+.pants-fabric-photo { position: relative; width: 100%; aspect-ratio: 1.45; overflow: hidden; background: #e1e5da; }
+.pants-fabric-photo img { object-fit: cover; }
+.trouser-reference-photo img { object-position: center bottom; }
+.pants-fabric-figure figcaption { margin-top: .5rem; color: #657369; font-size: .65rem; line-height: 1.5; }
+.pants-fabric-figure figcaption a { text-decoration: underline; text-underline-offset: .15em; }

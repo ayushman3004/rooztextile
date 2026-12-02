@@ -1,212 +1,70 @@
-import React from "react";
-import Image from "next/image";
-import { getWhatsAppUrl, getSampleKitUrl } from "@/lib/whatsapp";
+import Link from "next/link";
+import AmbientVideo from "@/components/AmbientVideo";
+import { getSampleKitUrl, getWhatsAppUrl } from "@/lib/whatsapp";
+
+const principles = [
+  { number: "01", title: "Begin with the fabric", description: "The feel, drape and character of a material shape everything that follows. We help you find the right starting point." },
+  { number: "02", title: "Made for real life", description: "From everyday T-shirts to considered shirting and suiting, we believe good textiles should feel as good as they look." },
+  { number: "03", title: "A personal approach", description: "Every order is different. We take the time to discuss fabrics, swatches and quantities with you." },
+];
 
 export default function AboutPage() {
   return (
-    <main className="site-editorial w-full bg-[#FDFBF7] text-[#11161F]">
-      {/* 1. HERO SECTION (Inspired by Image 1 & 5) */}
-      <section className="relative w-full min-h-[50vh] sm:min-h-[58vh] flex items-center justify-center overflow-hidden bg-[#11161F] text-white">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/images/school-hero.jpg"
-            alt="The RoozTextile School Uniform Atelier"
-            fill
-            priority
-            className="object-cover object-center filter brightness-[0.72]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/50" />
+    <main className="about-page">
+      <section className="about-hero" aria-labelledby="about-title">
+        <div className="about-hero-media">
+          <AmbientVideo src="/media/about/studio.mp4" poster="/media/about/studio.jpg" className="about-video" />
+          <div className="about-media-shade" />
         </div>
-
-        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center py-20 space-y-4">
-          <span className="font-serif-brand text-2xl sm:text-3xl tracking-tight text-white/90 font-normal">
-            RoozTextile
-          </span>
-          <h1 className="font-display-bold text-4xl sm:text-6xl md:text-7xl tracking-tight text-white leading-none drop-shadow-md">
-            SOUL, SUBSTANCE & SARTORIAL ART
-          </h1>
-          <p className="text-sm sm:text-base text-neutral-200 max-w-xl mx-auto font-light leading-relaxed">
-            Three decades of bespoke school blazers, fine shirting, and institutional academy uniform excellence since 1994.
-          </p>
+        <div className="about-hero-copy">
+          <p className="about-eyebrow">OUR STORY / EST. 1994</p>
+          <h1 id="about-title">A story woven<br /><em>into every thread.</em></h1>
+          <p className="about-hero-description">Rooted in Burdwan, made for the everyday. Our story begins with a simple appreciation for good fabric and the possibilities it holds.</p>
+          <a className="about-text-link" href="#our-story">Discover our story <span aria-hidden="true">↓</span></a>
         </div>
+        <div className="about-hero-bottom"><span>ROOZTEXTILE / WEST BENGAL</span><span>THOUGHTFULLY MADE SINCE 1994</span></div>
       </section>
 
-      {/* 2. SPLIT PHILOSOPHY & HERITAGE (Inspired by Image 3) */}
-      <section className="py-20 sm:py-28 bg-[#6F8FA8] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Left Column: Bold Typography & Heritage */}
-            <div className="lg:col-span-6 space-y-8">
-              <div className="font-serif-brand text-3xl sm:text-4xl tracking-tight text-white font-normal">
-                the atelier tradition
-              </div>
-
-              <div className="space-y-2">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/70 block">
-                  HERITAGE SINCE 1994
-                </span>
-                <h3 className="font-display-bold text-3xl sm:text-4xl md:text-5xl tracking-tight leading-tight text-white">
-                  WEAVING THE FUTURE<br />OF TIMELESS APPAREL
-                </h3>
-              </div>
-
-              <p className="text-sm sm:text-base text-white/90 font-light leading-relaxed">
-                Drawing inspiration from historic woolen houses like Raymond and the tailoring ateliers of Savile Row, RoozTextile established its first weaving looms in 1994. We set out to eliminate the false divide between luxurious drape and industrial longevity.
-              </p>
-
-              <p className="text-sm sm:text-base text-white/90 font-light leading-relaxed">
-                Today, our vertical weaving, CAD cutting, and computerized embroidery mills produce over 65,000 tailored garments each month, serving corporate leadership, luxury labels, and 250+ prestigious academies worldwide.
-              </p>
-
-              <div className="pt-2 flex items-center gap-8 border-t border-white/30 pt-6">
-                <div>
-                  <span className="font-display-bold text-3xl sm:text-4xl text-white block">
-                    1994
-                  </span>
-                  <span className="text-[10px] text-white/80 uppercase tracking-widest">
-                    Founded
-                  </span>
-                </div>
-                <div>
-                  <span className="font-display-bold text-3xl sm:text-4xl text-white block">
-                    500+
-                  </span>
-                  <span className="text-[10px] text-white/80 uppercase tracking-widest">
-                    Organizations
-                  </span>
-                </div>
-                <div>
-                  <span className="font-display-bold text-3xl sm:text-4xl text-white block">
-                    98.7%
-                  </span>
-                  <span className="text-[10px] text-white/80 uppercase tracking-widest">
-                    Retention
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column: Large Rounded Portrait */}
-            <div className="lg:col-span-6">
-              <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden bg-[#56758D] shadow-2xl">
-                <Image
-                  src="/images/boys-uniform.jpg"
-                  alt="RoozTextile School Uniform Craftsmanship"
-                  fill
-                  className="object-cover object-top"
-                />
-              </div>
-            </div>
+      <section id="our-story" className="about-story" aria-labelledby="story-title">
+        <div className="about-story-heading about-reveal">
+          <p className="about-eyebrow">THE ROOZTEXTILE STORY</p>
+          <h2 id="story-title">Good things begin<br /><em>with good material.</em></h2>
+        </div>
+        <div className="about-story-grid">
+          <div className="about-story-media about-reveal">
+            <AmbientVideo src="/media/about/cutting.mp4" poster="/media/about/cutting.jpg" className="about-video" />
+            <div className="about-story-media-caption"><span>FABRIC / FORM / FEEL</span><span>02 / 02</span></div>
+          </div>
+          <div className="about-story-copy about-reveal">
+            <span className="about-story-index">01 / OUR BEGINNING</span>
+            <h3>From Burdwan,<br /><em>with care.</em></h3>
+            <p>Since 1994, RoozTextile has brought together fabrics and clothing for the people who wear, make and work in them.</p>
+            <p>From the softness of cotton to the structure of suiting, we believe the right material makes all the difference. Our approach is simple: listen closely, choose thoughtfully and pay attention to the details.</p>
+            <Link href="/products" className="about-text-link">Explore the catalogue <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
       </section>
 
-      {/* 3. ROUNDED WORKSHOP SHOWCASE (Inspired by Image 2 Cards) */}
-      <section className="py-20 sm:py-28 bg-[#FAF7F0] border-t border-[#E5DDD0]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="text-center space-y-2 max-w-xl mx-auto">
-            <span className="text-[11px] uppercase tracking-[0.25em] text-[#7D1826] font-medium">
-              Vertical Production
-            </span>
-            <h2 className="font-editorial-heading text-3xl sm:text-4xl text-[#11161F] font-normal">
-              Four Pillars of Mill Craftsmanship
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="relative p-8 sm:p-10 bg-white rounded-[2.5rem] border border-[#E5DDD0] space-y-3 shadow-sm hover:shadow-md transition">
-              <span className="text-xs uppercase tracking-[0.2em] text-[#6F8FA8] font-semibold block">
-                01 • LOOM WEAVING
-              </span>
-              <h3 className="text-2xl font-light text-[#11161F]">
-                Precision Rapier Weaving
-              </h3>
-              <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed pt-2">
-                High-speed electronic looms weaving Super 130s Merino worsted wools, royal Oxfords, and steep twill gabardines under strict tension and humidity controls.
-              </p>
-            </div>
-
-            <div className="relative p-8 sm:p-10 bg-white rounded-[2.5rem] border border-[#E5DDD0] space-y-3 shadow-sm hover:shadow-md transition">
-              <span className="text-xs uppercase tracking-[0.2em] text-[#6F8FA8] font-semibold block">
-                02 • PATTERN CUTTING
-              </span>
-              <h3 className="text-2xl font-light text-[#11161F]">
-                Automated Vacuum CAD
-              </h3>
-              <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed pt-2">
-                Multi-ply vacuum cutting tables ensuring 0.5mm precision across both bespoke made-to-measure orders and institutional student sizing charts.
-              </p>
-            </div>
-
-            <div className="relative p-8 sm:p-10 bg-white rounded-[2.5rem] border border-[#E5DDD0] space-y-3 shadow-sm hover:shadow-md transition">
-              <span className="text-xs uppercase tracking-[0.2em] text-[#6F8FA8] font-semibold block">
-                03 • CONSTRUCTION
-              </span>
-              <h3 className="text-2xl font-light text-[#11161F]">
-                Floating Half-Canvas
-              </h3>
-              <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed pt-2">
-                Natural horsehair canvas hand-inserted into blazer foreparts, ensuring lapels and chest panels mold organically to the wearer&apos;s shape over time.
-              </p>
-            </div>
-
-            <div className="relative p-8 sm:p-10 bg-white rounded-[2.5rem] border border-[#E5DDD0] space-y-3 shadow-sm hover:shadow-md transition">
-              <span className="text-xs uppercase tracking-[0.2em] text-[#6F8FA8] font-semibold block">
-                04 • QUALITY CONTROL
-              </span>
-              <h3 className="text-2xl font-light text-[#11161F]">
-                5-Stage Rigorous QC
-              </h3>
-              <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed pt-2">
-                Every finished garment undergoes button pull testing (70N standard), Martindale rub cycles, steam contour pressing, and automated needle detection.
-              </p>
-            </div>
-          </div>
+      <section className="about-values" aria-labelledby="values-title">
+        <div className="about-values-heading about-reveal">
+          <div><p className="about-eyebrow">WHAT MATTERS TO US</p><h2 id="values-title">Thoughtful at<br /><em>every step.</em></h2></div>
+          <p>Fabric is where ideas become something you can feel.</p>
+        </div>
+        <div className="about-values-grid">
+          {principles.map((item) => <article className="about-value about-reveal" key={item.number}>
+            <span>{item.number} /</span><h3>{item.title}</h3><p>{item.description}</p>
+          </article>)}
         </div>
       </section>
 
-      {/* 4. SHOWROOM & VISIT BANNER (Inspired by Image 5) */}
-      <section className="relative w-full py-24 sm:py-32 bg-[#11161F] text-white overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/images/girls-uniform.jpg"
-            alt="School Uniform Consultation"
-            fill
-            className="object-cover object-center filter brightness-[0.7]"
-          />
-          <div className="absolute inset-0 bg-black/55" />
-        </div>
-
-        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-6">
-          <span className="font-serif-brand text-xl sm:text-2xl tracking-tight text-white/90 font-normal">
-            RoozTextile
-          </span>
-
-          <h2 className="font-editorial-heading text-4xl sm:text-6xl font-normal text-white tracking-tight leading-[1.05]">
-            Tour Our Mills &<br />Private Showroom
-          </h2>
-
-          <p className="text-sm sm:text-base text-neutral-200 max-w-lg mx-auto font-light leading-relaxed">
-            We welcome corporate leadership teams, uniform committees, and designers to inspect our active looms, fabric archives, and sample racks.
-          </p>
-
-          <div className="pt-2 flex flex-wrap justify-center gap-3">
-            <a
-              href={getWhatsAppUrl("Hello RoozTextile, We would like to schedule an appointment to visit your mill and executive showroom.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-8 py-3.5 bg-white text-[#11161F] font-semibold text-xs sm:text-sm tracking-wide rounded-full shadow-lg transition uppercase hover:bg-[#FAF7F0]"
-            >
-              Book Showroom Visit on WhatsApp →
-            </a>
-            <a
-              href={getSampleKitUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-8 py-3.5 bg-transparent text-white border border-white/60 font-semibold text-xs sm:text-sm tracking-wide rounded-full hover:bg-white/10 transition uppercase"
-            >
-              Order Swatch Box
-            </a>
+      <section className="about-contact" aria-labelledby="about-contact-title">
+        <div className="about-contact-inner about-reveal">
+          <p className="about-eyebrow">LET&apos;S CREATE SOMETHING TOGETHER</p>
+          <h2 id="about-contact-title">Let&apos;s find the<br /><em>right fabric.</em></h2>
+          <p>Have an idea, a question or an order in mind? We would love to hear about it.</p>
+          <div className="about-contact-actions">
+            <a href={getWhatsAppUrl("Hello RoozTextile, I would like to discuss fabrics and an order.")} target="_blank" rel="noopener noreferrer">Start a conversation <span aria-hidden="true">↗</span></a>
+            <a href={getSampleKitUrl()} target="_blank" rel="noopener noreferrer">Request swatches <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
