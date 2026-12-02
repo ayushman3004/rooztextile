@@ -18,7 +18,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## Search and security setup
 
-The sitemap is available at `/sitemap.xml` and robots rules at `/robots.txt`. Both use `https://rooztextile.com` as the canonical domain. After deploying, submit the sitemap in Google Search Console and verify that the deployed URLs are accessible.
+The sitemap is available at `/sitemap.xml` and robots rules at `/robots.txt`. Both use `https://rooztextile.co.in` as the canonical domain. After deploying, submit the sitemap in Google Search Console and verify that the deployed URLs are accessible.
 
 Set `ADMIN_EMAIL`, a strong unique `ADMIN_PASSWORD`, and a random `ADMIN_JWT_SECRET` of at least 32 characters in the hosting environment. The former example password and session secret are no longer accepted. If the old password was seeded in MongoDB, update the stored admin password hash as well. Changing the session secret invalidates existing sessions.
 

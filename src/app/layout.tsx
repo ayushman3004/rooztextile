@@ -25,7 +25,7 @@ const jakarta = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rooztextile.com"),
+  metadataBase: new URL("https://rooztextile.co.in"),
   title: { default: "RoozTextile | T-shirt Fabrics, Shirts, Suits & Pants", template: "%s | RoozTextile" },
   description: "Browse the RoozTextile wholesale clothing catalogue. Compare T-shirt fibers and knits, explore shirt, suit and pant brands, and enquire about swatches.",
   authors: [{ name: "RoozTextile Mills" }],
@@ -64,8 +64,8 @@ export default async function RootLayout({
     "@type": "Organization",
     name: companyData.name,
     description: companyData.tagline,
-    url: "https://rooztextile.com",
-    logo: "https://rooztextile.com/images/rooz-logo.png",
+    url: "https://rooztextile.co.in",
+    logo: "https://rooztextile.co.in/images/rooz-logo.png",
     telephone: companyData.phone,
     taxID: companyData.gstNumber,
     address: {
