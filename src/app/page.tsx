@@ -2,6 +2,11 @@ import { companyData } from "@/data/company";
 import { getSampleKitUrl, getWhatsAppUrl } from "@/lib/whatsapp";
 import CinematicShowcase from "@/components/CinematicShowcase";
 import OpeningIntro from "@/components/OpeningIntro";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
   return (

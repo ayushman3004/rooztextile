@@ -6,15 +6,20 @@ import {
   COOKIE_NAME,
   SESSION_DURATION_MS,
 } from "@/lib/admin-auth";
+import { rateLimit, readLimitedJson } from "@/lib/request-protection";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: NextRequest) {
+  const limited = rateLimit("admin-login", 30, 5 * 60 * 1000);
+  if (limited) return limited;
+  let body: unknown;
+  try { body = await readLimitedJson(request, 4096); }
+  catch { return NextResponse.json({ success: false, message: "Invalid request." }, { status: 400 }); }
   try {
-    const body = await request.json();
-    const { email, password } = body;
+    const { email, password } = (body && typeof body === "object" ? body : {}) as Record<string, unknown>;
 
-    if (!email || !password) {
+    if (typeof email !== "string" || typeof password !== "string" || !email || !password || email.length > 254 || password.length > 256) {
       return NextResponse.json(
         { success: false, message: "Email and password are required." },
         { status: 400 }

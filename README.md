@@ -16,6 +16,14 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Search and security setup
+
+The sitemap is available at `/sitemap.xml` and robots rules at `/robots.txt`. Both use `https://rooztextile.com` as the canonical domain. After deploying, submit the sitemap in Google Search Console and verify that the deployed URLs are accessible.
+
+Set `ADMIN_EMAIL`, a strong unique `ADMIN_PASSWORD`, and a random `ADMIN_JWT_SECRET` of at least 32 characters in the hosting environment. The former example password and session secret are no longer accepted. If the old password was seeded in MongoDB, update the stored admin password hash as well. Changing the session secret invalidates existing sessions.
+
+The login and chat endpoints have per-process request limits as a backstop. These limits are shared by users of a process and are not coordinated across servers or serverless instances. Configure the hosting provider's CDN/WAF and distributed rate limits for production DDoS mitigation, including stricter limits for `/api/admin/login` and `/api/chat`, and request body limits at the edge. The application cannot stop volumetric attacks before they reach the host.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

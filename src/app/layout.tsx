@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import AIChatWidget from "@/components/AIChatWidget";
 import DraggableWhatsAppButton from "@/components/DraggableWhatsAppButton";
 import { companyData } from "@/data/company";
+import { headers } from "next/headers";
 
 const playfair = localFont({
   src: "./fonts/playfair-display-latin.woff2",
@@ -25,14 +26,14 @@ const jakarta = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rooztextile.com"),
-  title: "RoozTextile | T-shirt Fabrics, Shirts, Suits & Pants",
+  title: { default: "RoozTextile | T-shirt Fabrics, Shirts, Suits & Pants", template: "%s | RoozTextile" },
   description: "Browse the RoozTextile wholesale clothing catalogue. Compare T-shirt fibers and knits, explore shirt, suit and pant brands, and enquire about swatches.",
   authors: [{ name: "RoozTextile Mills" }],
   creator: "RoozTextile",
   openGraph: {
     type: "website",
-    locale: "en_US",
-    url: "https://rooztextile.com",
+    locale: "en_IN",
+    url: "/",
     title: "RoozTextile | Wholesale Clothing Catalogue",
     description: "Explore T-shirt fabrics, shirts, suits and pants from RoozTextile in Burdwan, West Bengal.",
     siteName: "RoozTextile",
@@ -49,13 +50,15 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -83,7 +86,8 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          nonce={nonce}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
       </head>
       <body className="min-h-screen flex flex-col bg-[#FBF9F5] text-[#19212E] selection:bg-[#C5A265]/30 selection:text-[#0B1320]">

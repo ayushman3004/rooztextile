@@ -14,7 +14,11 @@ export interface AdminPayload {
 }
 
 function getSecretKey(): string {
-  return process.env.ADMIN_JWT_SECRET || "rooztextile_super_secure_admin_jwt_secret_key_2026";
+  const secret = process.env.ADMIN_JWT_SECRET;
+  if (!secret || secret.length < 32 || secret === "rooztextile_super_secure_admin_jwt_secret_key_2026") {
+    throw new Error("ADMIN_JWT_SECRET must be a unique random value of at least 32 characters");
+  }
+  return secret;
 }
 
 /**
@@ -38,12 +42,14 @@ export function verifyToken(token: string): AdminPayload | null {
     const secret = getSecretKey();
     const expectedSig = crypto.createHmac("sha256", secret).update(data).digest("base64url");
 
-    if (signature !== expectedSig) {
+    const signatureBytes = Buffer.from(signature, "base64url");
+    const expectedBytes = Buffer.from(expectedSig, "base64url");
+    if (signatureBytes.length !== expectedBytes.length || !crypto.timingSafeEqual(signatureBytes, expectedBytes)) {
       return null;
     }
 
     const payload: AdminPayload = JSON.parse(Buffer.from(data, "base64url").toString("utf8"));
-    if (payload.exp < Date.now()) {
+    if (payload.role !== "admin" || typeof payload.email !== "string" || !Number.isFinite(payload.exp) || payload.exp <= Date.now()) {
       return null;
     }
 
@@ -65,8 +71,9 @@ export async function ensureDefaultAdmin(): Promise<void> {
     const adminsColl = db.collection("admins");
     const count = await adminsColl.countDocuments();
     if (count === 0) {
-      const defaultEmail = (process.env.ADMIN_EMAIL || "admin@rooztextile.com").toLowerCase().trim();
-      const defaultPass = process.env.ADMIN_PASSWORD || "adminrooz2026!";
+      const defaultEmail = process.env.ADMIN_EMAIL?.toLowerCase().trim();
+      const defaultPass = process.env.ADMIN_PASSWORD;
+      if (!defaultEmail || !defaultPass || defaultPass === "adminrooz2026!") return;
       const hashedPassword = await bcrypt.hash(defaultPass, 10);
 
       await adminsColl.insertOne({
@@ -87,9 +94,11 @@ export async function ensureDefaultAdmin(): Promise<void> {
  * Authenticates admin by email and password
  */
 export async function authenticateAdmin(email: string, pass: string): Promise<boolean> {
+  getSecretKey();
+  if (pass === "adminrooz2026!") return false;
   const cleanEmail = email.toLowerCase().trim();
-  const envEmail = (process.env.ADMIN_EMAIL || "admin@rooztextile.com").toLowerCase().trim();
-  const envPassword = process.env.ADMIN_PASSWORD || "adminrooz2026!";
+  const envEmail = process.env.ADMIN_EMAIL?.toLowerCase().trim();
+  const envPassword = process.env.ADMIN_PASSWORD;
 
   // Try authenticating via MongoDB
   const db = await getDb();
@@ -107,7 +116,7 @@ export async function authenticateAdmin(email: string, pass: string): Promise<bo
   }
 
   // Fallback to environment variables
-  if (cleanEmail === envEmail && pass === envPassword) {
+  if (envEmail && envPassword && cleanEmail === envEmail && pass === envPassword) {
     return true;
   }
 
