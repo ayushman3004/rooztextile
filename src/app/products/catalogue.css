@@ -4,9 +4,8 @@
 .catalogue-intro h1 { font-family: var(--font-serif), Georgia, serif; font-size: clamp(3.75rem, 7vw, 8rem); letter-spacing: -.065em; line-height: .97; }
 .catalogue-intro h1 em { color: #41574c; font-weight: 400; }
 .catalogue-intro-copy p { max-width: 23rem; margin: 1.6rem 0; line-height: 1.7; }
-.catalogue-cover, .brand-photo, .swatch-photo { position: relative; overflow: hidden; }
-.catalogue-cover { min-height: 24rem; }
-.catalogue-cover img, .swatch-photo img { object-fit: cover; }
+.catalogue-cover { position: relative; overflow: hidden; min-height: 24rem; }
+.catalogue-cover img { object-fit: cover; }
 .catalogue-cta { display: inline-flex; align-items: center; min-height: 44px; border-radius: 3rem; background: #20352d; color: #fff; padding: .85rem 1.3rem; font-size: .83rem; font-weight: 600; cursor: pointer; }
 .catalogue-body { width: min(89%, 85rem); margin: auto; padding-bottom: 5rem; scroll-margin-top: 7rem; }
 .catalogue-tools { padding: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid #cecfc4; }
@@ -14,83 +13,159 @@
 .catalogue-tools a, .catalogue-tools input { display: inline-flex; align-items: center; min-height: 44px; border-radius: 2rem; padding: .65rem 1.1rem; font-size: .83rem; }
 .catalogue-tools a[aria-current] { background: #23372f; color: #fff; }
 .catalogue-tools input { border: 1px solid #a7aea6; background: #fffdf8; }
-.fabric-index, .brand-collection { padding-top: clamp(3rem, 5vw, 5.5rem); }
-.catalogue-body h2, .sample-notes h2 { font-family: var(--font-serif), Georgia, serif; font-size: clamp(2.4rem, 4vw, 4.4rem); letter-spacing: -.045em; line-height: 1.12; }
-.fabric-index > p, .brand-list > p { color: #535f59; max-width: 39rem; margin-top: 1rem; line-height: 1.7; }
-.swatch-group { margin-top: 2.8rem; }
-.swatch-group h3 { font-size: 1.1rem; font-weight: 650; margin-bottom: 1rem; }
-.swatch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4rem 1.4rem; }
-.swatch-card { text-align: left; display: flex; flex-direction: column; align-items: stretch; align-self: start; cursor: pointer; }
-.swatch-photo { display: block; aspect-ratio: 1.5; background: #dfdfd4; }
-.swatch-play { position: absolute; bottom: .7rem; right: .7rem; padding: .35rem .7rem; font-size: .72rem; background: #fffdf2; border-radius: 2rem; }
-.swatch-name { font-weight: 650; font-size: 1.1rem; margin: .8rem 0 .35rem; }
-.swatch-card:hover .swatch-name, .brand-list button:hover { text-decoration: underline; text-underline-offset: .2rem; }
-.swatch-description { color: #52605a; font-size: .87rem; line-height: 1.65; }
-.brand-collection { display: grid; grid-template-columns: 1fr 1.15fr; gap: 7%; align-items: center; }
-.brand-photo { background: #e7e8dd; aspect-ratio: 1.25; }
-.brand-photo img { object-fit: contain; padding: 6%; }
-.brand-list p { margin-bottom: 1rem; }
-.brand-list button { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: .85rem .2rem; border-bottom: 1px solid #c8cdbf; cursor: pointer; }
-.sample-dialog { position: fixed; inset: 0; margin: auto; width: min(92vw, 54rem); max-height: 88dvh; overflow: auto; border: none; color: #21342b; background: #faf9f3; }
-.sample-dialog::backdrop { background: rgb(14 24 21 / 75%); }
+.collection-tools { padding-block: .8rem; }
+.collection-tools input { width: 15rem; }
 .sample-sheet { display: grid; grid-template-columns: 1fr 1fr; }
-.sample-media { background: #e4e5dc; align-content: center; }
-.sample-media video, .sample-media img { width: 100%; aspect-ratio: 1; object-fit: contain; }
-.sample-notes { padding: 3.5rem 2rem 2rem; display: flex; flex-direction: column; align-items: start; justify-content: center; gap: 1rem; }
-.sample-notes h2 { font-size: clamp(1.8rem, 3vw, 3rem); }
-.sample-notes p, .sample-notes small { line-height: 1.65; }
+.sample-notes { display: flex; flex-direction: column; align-items: start; justify-content: center; }
 .sample-notes small { color: #55635b; }
-.sample-close { position: absolute; top: .55rem; right: .55rem; width: 44px; height: 44px; border-radius: 50%; background: #faf9f3; color: #17251e; font-size: 1.6rem; cursor: pointer; }
-.catalogue-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; }
+.sample-close { display: grid; place-items: center; position: absolute; z-index: 1; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; }
 .empty-fabrics, .catalogue-loading { padding: 4rem 6%; }
 .empty-fabrics a { display: inline-block; margin-top: 1rem; text-decoration: underline; }
-@media (max-width: 959px) { .swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 650px) {
-  .catalogue-intro, .brand-collection, .sample-sheet { grid-template-columns: 1fr; }
+  .catalogue-intro { grid-template-columns: 1fr; }
   .catalogue-intro-copy { padding: 3rem 6%; }
   .catalogue-cover { min-height: 0; height: 13rem; }
-  .brand-collection { gap: 1.5rem; }
-  .brand-photo { aspect-ratio: 1.9; }
   .catalogue-tools input { width: 100%; }
-  .sample-notes { padding: 1.4rem; }
-  .sample-media video, .sample-media img { max-height: 42dvh; }
+  .collection-tools { gap: .6rem; }
+  .collection-tools nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; gap: .1rem; scrollbar-width: none; }
+  .collection-tools a { white-space: nowrap; padding-inline: 2vw; font-size: .76rem; }
+  .collection-tools a:focus-visible { outline-offset: -2px; }
 }
-@media (max-width: 599px) { .swatch-grid { grid-template-columns: 1fr; } }
 
-.brand-photo.suit-cover-photo img { object-fit: cover; padding: 0; }
-.collection-credit { margin-top: .5rem; font-size: .73rem; color: #52605a; }
-.collection-credit a { text-decoration: underline; text-underline-offset: .15em; }
-.brand-list button { gap: .85rem; text-align: left; }
-.brand-entry-name { flex: 1; }
-.brand-thumbnail { width: 4.25rem; height: 3.25rem; object-fit: cover; }
-.sample-sheet.sample-without-media { grid-template-columns: 1fr; }
-
-/* Trouser fabric reference */
-.pants-fabric-library { padding-top: clamp(4rem, 7vw, 7rem); }
-.pants-library-intro { display: flex; align-items: end; justify-content: space-between; gap: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #aeb9ad; }
-.pants-library-eyebrow { color: #75887a; font-size: .66rem; font-weight: 700; letter-spacing: .16em; margin-bottom: 1.3rem; }
-.pants-library-intro h2 em { color: #89988b; font-weight: 400; }
-.pants-library-intro > p { max-width: 21rem; color: #59675e; font-size: .9rem; line-height: 1.75; }
-.pants-library-section { margin-top: 3.5rem; }
-.pants-library-section > h3 { font-size: .73rem; letter-spacing: .15em; text-transform: uppercase; font-weight: 700; color: #677d6d; }
-.pants-library-group { margin-top: 2.5rem; }
-.pants-library-group h4 { font-family: var(--font-serif), Georgia, serif; font-size: clamp(1.7rem, 2.3vw, 2.5rem); letter-spacing: -.035em; margin-bottom: 1rem; }
-.pants-library-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #d5dbd0; border: 1px solid #d5dbd0; }
-.pants-fabric-card { display: flex; flex-direction: column; align-items: flex-start; min-height: 13rem; padding: clamp(1.3rem, 2.2vw, 2rem); background: #f5f5ee; }
-.pants-fabric-card h5 { color: #1d3027; font-size: 1.05rem; font-weight: 650; }
-.pants-fabric-card > p { color: #59675e; font-size: .86rem; line-height: 1.7; margin: .75rem 0 1.5rem; }
-.pants-fabric-links { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; margin-top: auto; }
-.pants-fabric-links a { color: #304d3c; font-size: .75rem; font-weight: 650; text-decoration: underline; text-underline-offset: .22em; }
-.pants-fabric-links a:hover { color: #748d79; }
-@media (max-width: 959px) { .pants-library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 650px) {
-  .pants-library-intro { align-items: start; flex-direction: column; }
-  .pants-library-grid { grid-template-columns: 1fr; }
-  .pants-fabric-card { min-height: 0; }
+/* Sample colours carry through the preview, label and controls. */
+.garment-dialog {
+  --ink: #173b31;
+  --paper: #fffdf5;
+  --stage: #ffdf91;
+  --sticker: #c9b6ff;
+  --label: #d7f0b7;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  overflow: auto;
+  width: min(94vw, 58rem);
+  max-height: 92dvh;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 2.65rem;
+  border: 2px solid var(--ink);
+  box-shadow: 0 7px 0 var(--ink), 0 28px 70px #0c211e40;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
 }
-.pants-fabric-figure { width: 100%; margin-bottom: 1.25rem; }
-.pants-fabric-photo { position: relative; width: 100%; aspect-ratio: 1.45; overflow: hidden; background: #e1e5da; }
-.pants-fabric-photo img { object-fit: cover; }
-.trouser-reference-photo img { object-position: center bottom; }
-.pants-fabric-figure figcaption { margin-top: .5rem; color: #657369; font-size: .65rem; line-height: 1.5; }
-.pants-fabric-figure figcaption a { text-decoration: underline; text-underline-offset: .15em; }
+.garment-dialog[data-category="shirts"], .garment-dialog[data-category="t-shirts"][data-fabric="Synthetic fibers"] { --stage: #c2dfff; --sticker: #ffda67; --label: #e3d8ff; }
+.garment-dialog[data-category="suits"], .garment-dialog[data-category="t-shirts"][data-fabric="Blended fabrics"] { --stage: #d8caff; --sticker: #cdf197; --label: #ffd9c0; }
+.garment-dialog[data-category="pants"], .garment-dialog[data-category="t-shirts"][data-fabric="Knit structure"] { --stage: #c6e8bd; --sticker: #ffac86; --label: #ffe4a2; }
+.garment-dialog::backdrop { background: rgb(13 29 24 / 53%); backdrop-filter: blur(6px); }
+.garment-dialog .sample-sheet { padding: .75rem; }
+.garment-dialog .sample-media {
+  display: grid;
+  place-items: center;
+  background: var(--stage);
+  border-radius: 1.95rem;
+  overflow: hidden;
+  padding: 1.4rem;
+}
+.garment-dialog .sample-media img, .garment-dialog .sample-media video {
+  object-fit: contain;
+  max-height: min(58dvh, 30rem);
+  border-radius: 1.25rem;
+}
+.garment-dialog .sample-close {
+  top: 1.35rem;
+  right: 1.35rem;
+  border: 1.6px solid currentColor;
+  box-shadow: 0 2px 0 currentColor;
+  background: var(--paper);
+  color: var(--ink);
+}
+.garment-dialog .sample-close:hover { background: var(--sticker); }
+.garment-dialog :focus-visible { outline: 3px solid #9d55c7; outline-offset: 3px; }
+.garment-dialog .sample-notes { padding: 3.5rem clamp(1.5rem, 3.2vw, 3rem) 2rem; gap: 1.1rem; min-width: 0; }
+.garment-dialog .catalogue-label {
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  border-radius: 2rem;
+  background: var(--label);
+  padding: .42rem .9rem;
+  font-weight: 750;
+  font-size: .67rem;
+  letter-spacing: .09em;
+}
+.garment-dialog .sample-notes h2 {
+  font: 400 clamp(2.8rem, 4vw, 3.7rem)/1.12 var(--font-serif), Georgia, serif;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.garment-dialog .sample-notes h2.long-name { font-size: clamp(2.15rem, 3.1vw, 2.75rem); line-height: 1.12; }
+.garment-dialog .sample-notes p:not(.catalogue-label) { color: #29453c; line-height: 1.65; }
+.garment-dialog .sample-notes small { font-size: .8rem; line-height: 1.55; }
+.garment-dialog .catalogue-cta {
+  width: 100%;
+  gap: .65rem;
+  padding: .55rem .6rem .55rem 1.4rem;
+  background: var(--ink);
+  min-height: 3.55rem;
+  font-size: .94rem;
+  font-weight: 700;
+  margin-top: .35rem;
+}
+.garment-dialog .catalogue-cta span {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  background: var(--stage);
+  color: var(--ink);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  font-size: 1.2rem;
+}
+.garment-dialog .catalogue-cta:hover { background: #255947; }
+.sample-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  gap: .55rem;
+  margin-top: -.65rem;
+  min-height: 44px;
+  font-size: .84rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.sample-switch:hover { text-decoration: underline; text-underline-offset: .2em; }
+@media (prefers-reduced-motion: no-preference) {
+  .garment-dialog[open] { animation: sample-pop .34s cubic-bezier(.24, 1.5, .44, 1); }
+  .garment-dialog .sample-close, .garment-dialog .catalogue-cta span { transition: transform .24s ease, background-color .2s; }
+  .garment-dialog .sample-close:hover { transform: rotate(12deg); }
+  .garment-dialog .catalogue-cta:hover span { transform: rotate(45deg); }
+}
+@keyframes sample-pop {
+  from { opacity: 0; transform: translateY(12px) scale(.945); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 760px) {
+  .garment-dialog { width: min(94vw, 29rem); border-radius: 2rem; }
+  .garment-dialog .sample-sheet { padding: .5rem; grid-template-columns: minmax(0, 1fr); }
+  .garment-dialog .sample-close { top: 1.1rem; right: 1.1rem; }
+  .garment-dialog .sample-media { border-radius: 1.45rem; padding: .9rem; }
+  .garment-dialog .sample-media img, .garment-dialog .sample-media video { max-height: 36dvh; }
+  .garment-dialog .sample-notes { padding: 1.15rem .9rem .25rem; gap: .8rem; }
+  .garment-dialog .sample-notes h2 { font-size: clamp(2.35rem, 10vw, 3.2rem); }
+  .garment-dialog .sample-notes h2.long-name { font-size: clamp(1.72rem, 8vw, 2.25rem); }
+  .garment-dialog .catalogue-label { padding: .25rem .65rem; font-size: .6rem; }
+  .garment-dialog .sample-notes p:not(.catalogue-label) { font-size: .92rem; line-height: 1.5; }
+  .garment-dialog .sample-notes small { font-size: .76rem; }
+  .garment-dialog .catalogue-cta { padding: .45rem .5rem .45rem 1rem; min-height: 3rem; font-size: .86rem; gap: .45rem; margin-top: 0; }
+  .garment-dialog .catalogue-cta span { width: 2.15rem; height: 2.15rem; }
+}
+@media (max-width: 350px), (max-width: 760px) and (max-height: 715px) {
+  .garment-dialog .sample-notes { padding: .85rem .6rem 0; gap: .65rem; }
+  .garment-dialog .sample-notes p:not(.catalogue-label) { font-size: .85rem; }
+  .garment-dialog .catalogue-cta { padding-left: .85rem; gap: .35rem; font-size: .8rem; }
+  .garment-dialog .catalogue-cta svg { width: 20px; }
+}

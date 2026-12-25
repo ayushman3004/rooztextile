@@ -6,14 +6,15 @@ import { getCustomQuoteUrl } from "@/lib/whatsapp";
 interface QuoteBuilderModalProps {
   isOpen: boolean;
   onClose: () => void;
+  initialCollection?: string;
 }
 
-export default function QuoteBuilderModal({ isOpen, onClose }: QuoteBuilderModalProps) {
+export default function QuoteBuilderModal({ isOpen, onClose, initialCollection = "T-shirts" }: QuoteBuilderModalProps) {
   const [clientName, setClientName] = useState("");
   const [contactName, setContactName] = useState("");
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("");
-  const [orderType, setOrderType] = useState("T-shirts");
+  const [orderType, setOrderType] = useState(initialCollection);
   const [quantityRange, setQuantityRange] = useState("50–200 pieces");
   const [requirements, setRequirements] = useState("");
 
